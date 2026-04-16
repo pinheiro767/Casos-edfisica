@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casos Clínicos - Anatomia Humana</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background:#f4f6f9;
+margin:0;
+padding:20px;
+}
+
+.container{
+max-width:950px;
+margin:auto;
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h1{
+text-align:center;
+}
+
+.tabs{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin-bottom:20px;
+}
+
+.tab{
+background:#dfe5f2;
+padding:10px 15px;
+border-radius:6px;
+cursor:pointer;
+}
+
+.case{
+display:none;
+}
+
+.case.active{
+display:block;
+}
+
+button{
+padding:10px 15px;
+background:#2b6cb0;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+margin-top:15px;
+}
+
+.answer{
+display:none;
+margin-top:15px;
+padding:15px;
+background:#eef3ff;
+border-left:4px solid #2b6cb0;
+}
+
+.lock{
+color:#cc0000;
+font-weight:bold;
+}
+
+</style>
+
+<script>
+
+const senhaProfessor = "Pinheiro";
+
+function openCase(id){
+
+let cases=document.querySelectorAll(".case");
+
+cases.forEach(c=>{
+c.classList.remove("active");
+});
+
+document.getElementById(id).classList.add("active");
+
+}
+
+function desbloquear(id){
+
+let senha=prompt("Área do professor 🔒 Digite a senha:");
+
+if(senha===senhaProfessor){
+
+document.getElementById(id).style.display="block";
+
+}else{
+
+alert("Senha incorreta");
+
+}
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Casos Clínicos – Anatomia Humana</h1>
+<p>Contexto: Academia / Educação Física</p>
+
+<div class="tabs">
+
+<div class="tab" onclick="openCase('c1')">Caso 1</div>
+<div class="tab" onclick="openCase('c2')">Caso 2</div>
+<div class="tab" onclick="openCase('c3')">Caso 3</div>
+<div class="tab" onclick="openCase('c4')">Caso 4</div>
+<div class="tab" onclick="openCase('c5')">Caso 5</div>
+
+</div>
+
+<!-- CASO 1 -->
+
+<div class="case active" id="c1">
+
+<h2>Curvaturas da coluna e deambulação</h2>
+
+<p>
+Durante caminhada na esteira em uma academia, o professor observa que um aluno apresenta aumento da curvatura lombar e projeção anterior do abdome. A marcha apresenta alteração de equilíbrio.
+</p>
+
+<h3>Perguntas</h3>
+
+<ol>
+<li>Qual é o nome da curvatura fisiológica da região lombar?</li>
+<li>Essa curvatura está voltada anteriormente ou posteriormente?</li>
+<li>Quais são as outras curvaturas da coluna vertebral?</li>
+<li>Em qual plano anatômico observamos essas curvaturas?</li>
+</ol>
+
+<p class="lock">🔒 Resposta bloqueada</p>
+<button onclick="desbloquear('r1')">Desbloquear resposta</button>
+
+<div class="answer" id="r1">
+
+<b>Curvatura:</b> Lordose lombar<br><br>
+
+<b>Direção:</b> Curvatura anterior.<br><br>
+
+<b>Outras curvaturas:</b>
+
+<ul>
+<li>Lordose cervical</li>
+<li>Cifose torácica</li>
+<li>Cifose sacral</li>
+</ul>
+
+<b>Plano anatômico:</b> Plano sagital.
+
+</div>
+
+</div>
+
+<!-- CASO 2 -->
+
+<div class="case" id="c2">
+
+<h2>Tríade infeliz do joelho</h2>
+
+<p>
+Durante exercício de agachamento com rotação do corpo na academia, um aluno mantém o pé fixo no chão e gira o tronco, sentindo dor súbita no joelho.
+</p>
+
+<h3>Perguntas</h3>
+
+<ol>
+<li>Quais estruturas compõem a tríade infeliz do joelho?</li>
+<li>Onde essas estruturas estão localizadas?</li>
+<li>Qual menisco está associado a essa tríade?</li>
+</ol>
+
+<p class="lock">🔒 Resposta bloqueada</p>
+<button onclick="desbloquear('r2')">Desbloquear resposta</button>
+
+<div class="answer" id="r2">
+
+<b>Estruturas:</b>
+
+<ul>
+<li>Ligamento Cruzado Anterior (LCA)</li>
+<li>Ligamento Colateral Medial</li>
+<li>Menisco Medial</li>
+</ul>
+
+Localizadas na articulação do joelho.
+
+</div>
+
+</div>
+
+<!-- CASO 3 -->
+
+<div class="case" id="c3">
+
+<h2>Hérnia de disco</h2>
+
+<p>
+Durante treino de levantamento de peso em uma academia, um aluno relata dor lombar ao inclinar o tronco anteriormente.
+</p>
+
+<h3>Perguntas</h3>
+
+<ol>
+<li>Qual estrutura está localizada entre as vértebras?</li>
+<li>Quais são suas duas partes anatômicas?</li>
+<li>Em qual região da coluna essa alteração ocorre com maior frequência?</li>
+</ol>
+
+<p class="lock">🔒 Resposta bloqueada</p>
+<button onclick="desbloquear('r3')">Desbloquear resposta</button>
+
+<div class="answer" id="r3">
+
+<b>Estrutura:</b> Disco intervertebral<br><br>
+
+<b>Partes:</b>
+
+<ul>
+<li>Anel fibroso</li>
+<li>Núcleo pulposo</li>
+</ul>
+
+<b>Região mais comum:</b> Região lombar.
+
+</div>
+
+</div>
+
+<!-- CASO 4 -->
+
+<div class="case" id="c4">
+
+<h2>Sacralização e lombalização</h2>
+
+<p>
+Durante avaliação anatômica de um aluno que pratica musculação, observa-se alteração na transição entre a coluna lombar e o sacro.
+</p>
+
+<h3>Perguntas</h3>
+
+<ol>
+<li>O que é sacralização?</li>
+<li>O que é lombalização?</li>
+<li>Qual vértebra está envolvida nessa variação?</li>
+</ol>
+
+<p class="lock">🔒 Resposta bloqueada</p>
+<button onclick="desbloquear('r4')">Desbloquear resposta</button>
+
+<div class="answer" id="r4">
+
+<b>Sacralização:</b> Fusão da vértebra L5 com o sacro.<br><br>
+
+<b>Lombalização:</b> A vértebra S1 apresenta características de vértebra lombar.<br><br>
+
+<b>Região:</b> Transição lombossacral.
+
+</div>
+
+</div>
+
+<!-- CASO 5 -->
+
+<div class="case" id="c5">
+
+<h2>Cápsula articular do quadril</h2>
+
+<p>
+Durante exercício de agachamento profundo na academia, uma aluna relata limitação de movimento na articulação do quadril.
+</p>
+
+<h3>Perguntas</h3>
+
+<ol>
+<li>Qual estrutura envolve a articulação do quadril?</li>
+<li>Quais ossos participam dessa articulação?</li>
+<li>Qual tipo de articulação é o quadril?</li>
+</ol>
+
+<p class="lock">🔒 Resposta bloqueada</p>
+<button onclick="desbloquear('r5')">Desbloquear resposta</button>
+
+<div class="answer" id="r5">
+
+<b>Estrutura:</b> Cápsula articular do quadril.<br><br>
+
+<b>Ossos:</b>
+
+<ul>
+<li>Cabeça do fêmur</li>
+<li>Acetábulo do osso do quadril</li>
+</ul>
+
+<b>Tipo de articulação:</b> Articulação sinovial esferoide (enartrose).
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>
